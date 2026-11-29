@@ -56,10 +56,10 @@ Do not edit between the markers by hand; it will be overwritten.
 | hillside | 509 | A Parting Conversation | 2026-09-13 |
 | lakepointe | 146 | 3 Ways to Deal With the Weeds in Your Life | 2026-11-22 |
 | menlo | 160 | Radiant | 2026-11-22 |
-| north_point | 115 | Two Seeds, Part 2: When We Win | 2026-11-22 |
+| north_point | 116 | I Owe Who | 2026-11-29 |
 | pbc | 407 | A Seat at the Table | 2026-11-15 |
 | reality_sf | 752 | Your Faith is Tested | 2026-11-22 |
 | westgate | 118 | The Resurrection and the Life | 2026-11-22 |
 
-**Total sermons across all churches: 2752**
+**Total sermons across all churches: 2753**
 <!-- STATS:END -->
