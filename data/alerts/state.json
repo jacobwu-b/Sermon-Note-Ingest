@@ -1,5 +1,6 @@
 {
   "pbc": {
-    "missing_alerted_for": "2026-11-22"
+    "missing_alerted_for": "2026-11-22",
+    "failing_since": "2026-11-30T20:27:26.553421+00:00"
   }
 }
