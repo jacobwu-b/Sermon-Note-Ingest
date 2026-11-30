@@ -57,9 +57,9 @@ Do not edit between the markers by hand; it will be overwritten.
 | lakepointe | 146 | 3 Ways to Deal With the Weeds in Your Life | 2026-11-22 |
 | menlo | 161 | Flesh & Blood | 2026-11-29 |
 | north_point | 116 | I Owe Who | 2026-11-29 |
-| pbc | 407 | A Seat at the Table | 2026-11-15 |
+| pbc | 408 | A Hard-Won Hope | 2026-11-29 |
 | reality_sf | 753 | Begotten, Not Made | 2026-11-29 |
 | westgate | 119 | Hope for a Cynical World | 2026-11-29 |
 
-**Total sermons across all churches: 2757**
+**Total sermons across all churches: 2758**
 <!-- STATS:END -->
