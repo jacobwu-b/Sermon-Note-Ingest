@@ -58,8 +58,8 @@ Do not edit between the markers by hand; it will be overwritten.
 | menlo | 161 | Flesh & Blood | 2026-11-29 |
 | north_point | 116 | I Owe Who | 2026-11-29 |
 | pbc | 407 | A Seat at the Table | 2026-11-15 |
-| reality_sf | 752 | Your Faith is Tested | 2026-11-22 |
+| reality_sf | 753 | Begotten, Not Made | 2026-11-29 |
 | westgate | 119 | Hope for a Cynical World | 2026-11-29 |
 
-**Total sermons across all churches: 2756**
+**Total sermons across all churches: 2757**
 <!-- STATS:END -->
