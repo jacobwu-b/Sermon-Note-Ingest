@@ -1,4 +1,7 @@
 {
+  "lakepointe": {
+    "missing_alerted_for": "2026-11-29"
+  },
   "pbc": {
     "missing_alerted_for": "2026-11-22"
   }
