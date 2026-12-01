@@ -52,7 +52,7 @@ Do not edit between the markers by hand; it will be overwritten.
 | Church | Sermons | Latest sermon | Latest date |
 |---|---|---|---|
 | grace_cathedral | 89 | This Is Grace: A Farewell Sermon | 2026-11-29 |
-| gracepres | 457 | Christ In The Carols: Mason Van Valin | 2026-11-22 |
+| gracepres | 458 | The Mothers Of Jesus: Tamar | 2026-11-29 |
 | hillside | 509 | A Parting Conversation | 2026-09-13 |
 | lakepointe | 146 | 3 Ways to Deal With the Weeds in Your Life | 2026-11-22 |
 | menlo | 161 | Flesh & Blood | 2026-11-29 |
@@ -61,5 +61,5 @@ Do not edit between the markers by hand; it will be overwritten.
 | reality_sf | 753 | Begotten, Not Made | 2026-11-29 |
 | westgate | 119 | Hope for a Cynical World | 2026-11-29 |
 
-**Total sermons across all churches: 2758**
+**Total sermons across all churches: 2759**
 <!-- STATS:END -->
