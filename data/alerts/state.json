@@ -3,7 +3,9 @@
     "missing_alerted_for": "2026-11-29"
   },
   "pbc": {
-    "missing_alerted_for": "2026-11-22",
-    "failing_since": "2026-12-03T15:15:32.253274+00:00"
+    "missing_alerted_for": "2026-11-22"
+  },
+  "westgate": {
+    "failing_since": "2026-12-03T15:25:06.226688+00:00"
   }
 }
