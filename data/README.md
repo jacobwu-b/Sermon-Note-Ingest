@@ -56,10 +56,10 @@ Do not edit between the markers by hand; it will be overwritten.
 | hillside | 509 | A Parting Conversation | 2026-09-13 |
 | lakepointe | 146 | 3 Ways to Deal With the Weeds in Your Life | 2026-11-22 |
 | menlo | 161 | Flesh & Blood | 2026-11-29 |
-| north_point | 116 | I Owe Who | 2026-11-29 |
+| north_point | 117 | The Christmas Question, Part 1: On Repeat | 2026-12-06 |
 | pbc | 408 | A Hard-Won Hope | 2026-11-29 |
 | reality_sf | 753 | Begotten, Not Made | 2026-11-29 |
 | westgate | 119 | Hope for a Cynical World | 2026-11-29 |
 
-**Total sermons across all churches: 2760**
+**Total sermons across all churches: 2761**
 <!-- STATS:END -->
