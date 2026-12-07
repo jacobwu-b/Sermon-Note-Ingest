@@ -58,8 +58,8 @@ Do not edit between the markers by hand; it will be overwritten.
 | menlo | 162 | The Scandal of Weakness | 2026-12-06 |
 | north_point | 117 | The Christmas Question, Part 1: On Repeat | 2026-12-06 |
 | pbc | 408 | A Hard-Won Hope | 2026-11-29 |
-| reality_sf | 753 | Begotten, Not Made | 2026-11-29 |
+| reality_sf | 754 | Light From Light | 2026-12-06 |
 | westgate | 120 | Peace | 2026-12-06 |
 
-**Total sermons across all churches: 2765**
+**Total sermons across all churches: 2766**
 <!-- STATS:END -->
