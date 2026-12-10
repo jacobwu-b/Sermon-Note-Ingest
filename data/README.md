@@ -57,9 +57,9 @@ Do not edit between the markers by hand; it will be overwritten.
 | lakepointe | 147 | What Really Happened the Night Jesus Was Born | 2026-12-06 |
 | menlo | 162 | The Scandal of Weakness | 2026-12-06 |
 | north_point | 117 | The Christmas Question, Part 1: On Repeat | 2026-12-06 |
-| pbc | 408 | A Hard-Won Hope | 2026-11-29 |
+| pbc | 409 | Peace in the Storm | 2026-12-06 |
 | reality_sf | 754 | Light From Light | 2026-12-06 |
 | westgate | 120 | Peace | 2026-12-06 |
 
-**Total sermons across all churches: 2768**
+**Total sermons across all churches: 2769**
 <!-- STATS:END -->
