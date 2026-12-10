@@ -52,7 +52,7 @@ Do not edit between the markers by hand; it will be overwritten.
 | Church | Sermons | Latest sermon | Latest date |
 |---|---|---|---|
 | grace_cathedral | 90 | Mark 1:1-8 | 2026-12-06 |
-| gracepres | 461 | Ruth | 2026-12-06 |
+| gracepres | 462 | O Come O Come Emmanuel | 2026-12-06 |
 | hillside | 509 | A Parting Conversation | 2026-09-13 |
 | lakepointe | 147 | What Really Happened the Night Jesus Was Born | 2026-12-06 |
 | menlo | 162 | The Scandal of Weakness | 2026-12-06 |
@@ -61,5 +61,5 @@ Do not edit between the markers by hand; it will be overwritten.
 | reality_sf | 754 | Light From Light | 2026-12-06 |
 | westgate | 120 | Peace | 2026-12-06 |
 
-**Total sermons across all churches: 2769**
+**Total sermons across all churches: 2770**
 <!-- STATS:END -->
