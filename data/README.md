@@ -56,10 +56,10 @@ Do not edit between the markers by hand; it will be overwritten.
 | hillside | 509 | A Parting Conversation | 2026-09-13 |
 | lakepointe | 147 | What Really Happened the Night Jesus Was Born | 2026-12-06 |
 | menlo | 162 | The Scandal of Weakness | 2026-12-06 |
-| north_point | 117 | The Christmas Question, Part 1: On Repeat | 2026-12-06 |
+| north_point | 118 | The Christmas Question, Part 2: All Things New | 2026-12-13 |
 | pbc | 409 | Peace in the Storm | 2026-12-06 |
 | reality_sf | 754 | Light From Light | 2026-12-06 |
 | westgate | 120 | Peace | 2026-12-06 |
 
-**Total sermons across all churches: 2770**
+**Total sermons across all churches: 2771**
 <!-- STATS:END -->
