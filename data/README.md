@@ -51,7 +51,7 @@ Do not edit between the markers by hand; it will be overwritten.
 <!-- STATS:START -->
 | Church | Sermons | Latest sermon | Latest date |
 |---|---|---|---|
-| grace_cathedral | 90 | Mark 1:1-8 | 2026-12-06 |
+| grace_cathedral | 91 | The Womb of Joy | 2026-12-13 |
 | gracepres | 462 | O Come O Come Emmanuel | 2026-12-06 |
 | hillside | 509 | A Parting Conversation | 2026-09-13 |
 | lakepointe | 148 | What the First Christmas Actually Means For You | 2026-12-13 |
@@ -61,5 +61,5 @@ Do not edit between the markers by hand; it will be overwritten.
 | reality_sf | 754 | Light From Light | 2026-12-06 |
 | westgate | 120 | Peace | 2026-12-06 |
 
-**Total sermons across all churches: 2773**
+**Total sermons across all churches: 2774**
 <!-- STATS:END -->
