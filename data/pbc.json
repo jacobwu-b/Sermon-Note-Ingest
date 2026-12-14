@@ -108,7 +108,7 @@
     "transcript_hotword_pairs": 0,
     "audio_sha256": "06fe1f847ca68239336056e455ea24e0b4cbf2823f08fbe183a0be0158e611ce",
     "transcript_copied_from": null,
-    "transcribed_audio_url": "https://cdn.pbc.org/Main_Service/2026/11/15/Sermon+Audio+2026-11-15.mp3",
+    "transcribed_audio_url": "https://s3.us-west-2.amazonaws.com/cdn.pbc.org/Main_Service/2026/11/15/Sermon+Audio+2026-11-15.mp3",
     "superseded_transcript_hash": "259d53618d13a5cb555ec38e5230f0b9d0a13bab6db9b66308de522fcbfb7a90"
   },
   "https://pbc.org?enmse_mid=4704": {
@@ -146,7 +146,7 @@
     "transcript_hotword_pairs": 0,
     "audio_sha256": "df184ba32e750f97455e367622bc063ccb4404129cd9967553c18a880cec5af4",
     "transcript_copied_from": "https://pbc.org?enmse_mid=4706",
-    "transcribed_audio_url": "https://cdn.pbc.org/Main_Service/2026/11/15/Sermon+Audio+2026-11-08.mp3"
+    "transcribed_audio_url": "https://s3.us-west-2.amazonaws.com/cdn.pbc.org/Main_Service/2026/11/15/Sermon+Audio+2026-11-08.mp3"
   },
   "https://pbc.org?enmse_mid=4702": {
     "guid": "https://pbc.org?enmse_mid=4702",
@@ -183,7 +183,7 @@
     "transcript_hotword_pairs": 0,
     "audio_sha256": "86cdd762ed593b868f1c135a4f5d8e76c70bd2b5167451e0c8e22479697007b4",
     "transcript_copied_from": null,
-    "transcribed_audio_url": "https://cdn.pbc.org/Main_Service/2026/11/01/Sermon+Audio+2026-11-01.mp3"
+    "transcribed_audio_url": "https://s3.us-west-2.amazonaws.com/cdn.pbc.org/Main_Service/2026/11/01/Sermon+Audio+2026-11-01.mp3"
   },
   "https://pbc.org?enmse_mid=4701": {
     "guid": "https://pbc.org?enmse_mid=4701",
@@ -218,7 +218,7 @@
     "transcript_loop_words": 0,
     "transcript_credit_hits": 0,
     "transcript_hotword_pairs": 0,
-    "transcribed_audio_url": "https://cdn.pbc.org/Main_Service/2026/10/25/Sermon+Audio+2026-10-25.mp3",
+    "transcribed_audio_url": "https://s3.us-west-2.amazonaws.com/cdn.pbc.org/Main_Service/2026/10/25/Sermon+Audio+2026-10-25.mp3",
     "audio_sha256": "839e3d5e9a2517d07906bc4d2e922ccd5a6c8ebb2f5da77e12d5c4b2ebd70128",
     "transcript_copied_from": null,
     "superseded_transcript_hash": "e23512004d655969cec6b45873c4399fe68a16b95f2e5e6343c3e9ae4399b74d"
@@ -256,7 +256,7 @@
     "transcript_loop_words": 0,
     "transcript_credit_hits": 0,
     "transcript_hotword_pairs": 0,
-    "transcribed_audio_url": "https://cdn.pbc.org/Main_Service/2026/10/18/Sermon+Audio+2026-10-18.mp3",
+    "transcribed_audio_url": "https://s3.us-west-2.amazonaws.com/cdn.pbc.org/Main_Service/2026/10/18/Sermon+Audio+2026-10-18.mp3",
     "audio_sha256": "f22cea60cd62d8e733f32ebf0b14a605b7cc6d448faf47bab0db79480ccb40ab",
     "transcript_copied_from": null,
     "superseded_transcript_hash": "617aa45bc7f1cc6ad110f05ea8965536d339e8e661fe46cfad44fadaf12af19b"
