@@ -59,7 +59,7 @@ Do not edit between the markers by hand; it will be overwritten.
 | north_point | 118 | The Christmas Question, Part 2: All Things New | 2026-12-13 |
 | pbc | 409 | Peace in the Storm | 2026-12-06 |
 | reality_sf | 754 | Light From Light | 2026-12-06 |
-| westgate | 120 | Peace | 2026-12-06 |
+| westgate | 121 | Joy | 2026-12-13 |
 
-**Total sermons across all churches: 2774**
+**Total sermons across all churches: 2775**
 <!-- STATS:END -->
