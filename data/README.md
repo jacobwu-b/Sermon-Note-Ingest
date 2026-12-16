@@ -52,7 +52,7 @@ Do not edit between the markers by hand; it will be overwritten.
 | Church | Sermons | Latest sermon | Latest date |
 |---|---|---|---|
 | grace_cathedral | 91 | The Womb of Joy | 2026-12-13 |
-| gracepres | 462 | O Come O Come Emmanuel | 2026-12-06 |
+| gracepres | 463 | The Wife Of Uriah | 2026-12-13 |
 | hillside | 509 | A Parting Conversation | 2026-09-13 |
 | lakepointe | 148 | What the First Christmas Actually Means For You | 2026-12-13 |
 | menlo | 163 | The Touch | 2026-12-13 |
@@ -61,5 +61,5 @@ Do not edit between the markers by hand; it will be overwritten.
 | reality_sf | 755 | He Came Down | 2026-12-13 |
 | westgate | 121 | Joy | 2026-12-13 |
 
-**Total sermons across all churches: 2776**
+**Total sermons across all churches: 2777**
 <!-- STATS:END -->
