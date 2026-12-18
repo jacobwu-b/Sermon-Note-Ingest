@@ -26,7 +26,7 @@
     "transcription_hotwords": null,
     "transcription_faster_whisper_version": null,
     "transcription_ctranslate2_version": null,
-    "transcription_last_error": null,
+    "transcription_last_error": "audio_download",
     "transcript_adopted": null,
     "transcript_words": null,
     "transcript_loop_words": null,
