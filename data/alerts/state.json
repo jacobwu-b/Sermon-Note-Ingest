@@ -4,8 +4,5 @@
   },
   "pbc": {
     "missing_alerted_for": "2026-12-13"
-  },
-  "westgate": {
-    "failing_since": "2026-12-18T00:42:35.921369+00:00"
   }
 }
