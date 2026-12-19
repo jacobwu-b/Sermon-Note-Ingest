@@ -1,4 +1,7 @@
 {
+  "gracepres": {
+    "failing_since": "2026-12-19T01:30:27.873005+00:00"
+  },
   "lakepointe": {
     "missing_alerted_for": "2026-11-29"
   },
