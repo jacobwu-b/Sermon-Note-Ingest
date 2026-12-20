@@ -3,6 +3,7 @@
     "missing_alerted_for": "2026-11-29"
   },
   "pbc": {
-    "missing_alerted_for": "2026-12-13"
+    "missing_alerted_for": "2026-12-13",
+    "failing_since": "2026-12-20T16:48:36.641595+00:00"
   }
 }
