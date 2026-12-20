@@ -56,10 +56,10 @@ Do not edit between the markers by hand; it will be overwritten.
 | hillside | 509 | A Parting Conversation | 2026-09-13 |
 | lakepointe | 148 | What the First Christmas Actually Means For You | 2026-12-13 |
 | menlo | 163 | The Touch | 2026-12-13 |
-| north_point | 118 | The Christmas Question, Part 2: All Things New | 2026-12-13 |
+| north_point | 119 | Defining Christmas | 2026-12-20 |
 | pbc | 410 | Fullness of Joy | 2026-12-13 |
 | reality_sf | 756 | He Came Down | 2026-12-13 |
 | westgate | 121 | Joy | 2026-12-13 |
 
-**Total sermons across all churches: 2781**
+**Total sermons across all churches: 2782**
 <!-- STATS:END -->
