@@ -51,7 +51,7 @@ Do not edit between the markers by hand; it will be overwritten.
 <!-- STATS:START -->
 | Church | Sermons | Latest sermon | Latest date |
 |---|---|---|---|
-| grace_cathedral | 91 | The Womb of Joy | 2026-12-13 |
+| grace_cathedral | 92 | Luke 1:26-38 | 2026-12-20 |
 | gracepres | 465 | The Wife Of Uriah | 2026-12-13 |
 | hillside | 509 | A Parting Conversation | 2026-09-13 |
 | lakepointe | 148 | What the First Christmas Actually Means For You | 2026-12-13 |
@@ -61,5 +61,5 @@ Do not edit between the markers by hand; it will be overwritten.
 | reality_sf | 756 | He Came Down | 2026-12-13 |
 | westgate | 121 | Joy | 2026-12-13 |
 
-**Total sermons across all churches: 2784**
+**Total sermons across all churches: 2785**
 <!-- STATS:END -->
