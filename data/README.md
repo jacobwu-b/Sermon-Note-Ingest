@@ -59,7 +59,7 @@ Do not edit between the markers by hand; it will be overwritten.
 | north_point | 119 | Defining Christmas | 2026-12-20 |
 | pbc | 410 | Fullness of Joy | 2026-12-13 |
 | reality_sf | 757 | The Grace of the Incarnation | 2026-12-20 |
-| westgate | 121 | Joy | 2026-12-13 |
+| westgate | 122 | Love | 2026-12-20 |
 
-**Total sermons across all churches: 2786**
+**Total sermons across all churches: 2787**
 <!-- STATS:END -->
