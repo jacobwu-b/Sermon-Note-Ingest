@@ -52,7 +52,7 @@ Do not edit between the markers by hand; it will be overwritten.
 | Church | Sermons | Latest sermon | Latest date |
 |---|---|---|---|
 | grace_cathedral | 92 | Luke 1:26-38 | 2026-12-20 |
-| gracepres | 465 | The Wife Of Uriah | 2026-12-13 |
+| gracepres | 466 | The Faithfulness of God In His Faithful Servant Mary | 2026-12-20 |
 | hillside | 509 | A Parting Conversation | 2026-09-13 |
 | lakepointe | 148 | What the First Christmas Actually Means For You | 2026-12-13 |
 | menlo | 165 | Emmanuel | 2026-12-20 |
@@ -61,5 +61,5 @@ Do not edit between the markers by hand; it will be overwritten.
 | reality_sf | 757 | The Grace of the Incarnation | 2026-12-20 |
 | westgate | 122 | Love | 2026-12-20 |
 
-**Total sermons across all churches: 2787**
+**Total sermons across all churches: 2788**
 <!-- STATS:END -->
