@@ -210,3 +210,27 @@ def test_poll_lock_pins_agree_with_the_full_lock() -> None:
 
 def test_requirements_in_includes_the_poll_requirements() -> None:
     assert "-r requirements-poll.in" in (REPO_ROOT / "requirements.in").read_text().splitlines()
+
+
+def test_python_version_file_matches_the_python_every_workflow_runs() -> None:
+    # Dependabot resolves on its newest interpreter unless told otherwise, and onnxruntime
+    # publishes no sdist: a Python it has no wheel for yet leaves zero candidates, and every
+    # pip update fails. Of what Dependabot reads for the version, this repo has only
+    # .python-version; it ignores [tool.*] in pyproject.toml and uv's lock headers.
+    declared = (REPO_ROOT / ".python-version").read_text().strip()
+    assert re.fullmatch(r"3\.\d+", declared), (
+        f"{declared!r}: use major.minor, so Dependabot picks its own patch release"
+    )
+    workflow_versions = {
+        version
+        for path in WORKFLOWS_DIR.glob("*.yml")
+        for version in re.findall(r"^\s*python-version:\s*[\"']?([\d.]+)", path.read_text(), re.MULTILINE)
+    }
+    assert workflow_versions == {declared}
+
+
+def test_documented_relock_commands_target_the_declared_python() -> None:
+    declared = (REPO_ROOT / ".python-version").read_text().strip()
+    documented = re.findall(r"--python-version (\S+)", (REPO_ROOT / "CONTRIBUTING.md").read_text())
+    assert len(documented) == len(LOCK_FILES)
+    assert set(documented) == {declared}

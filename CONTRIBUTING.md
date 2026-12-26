@@ -40,6 +40,10 @@ uv pip compile requirements-dev.in --generate-hashes --python-version 3.14 \
     --python-platform x86_64-manylinux_2_28 -o requirements-dev.txt
 ```
 
+`.python-version` is what Dependabot resolves with. Moving to a new Python means changing it,
+these commands and every workflow's `python-version` together (the tests fail if they
+disagree), once every locked package ships a wheel for that Python.
+
 New/major dependency bumps still need the approval `CLAUDE.md` §6 describes; relocking
 doesn't skip that.
 
