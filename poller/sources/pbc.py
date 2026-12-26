@@ -43,6 +43,10 @@ from poller.sources.common import SUNDAY, entry_audio_url, entry_has_identity, e
 logger = logging.getLogger("poller")
 
 _MAIN_SERVICE_SEGMENT = "/Main_Service/"
+# PBC's audio bucket, by its path-style S3 address and by its public one. The bucket
+# refuses anonymous reads at the first (403), but the feed still lists some items there.
+_S3_AUDIO_PREFIX = "https://s3.us-west-2.amazonaws.com/cdn.pbc.org/"
+_CDN_AUDIO_PREFIX = "https://cdn.pbc.org/"
 _TITLE_SERIES_SEP = " - "
 _DEFAULT_SERMONS_URL = "https://pbc.org/sermons/"
 
@@ -112,6 +116,13 @@ def episode_url_from_link(raw_link: str) -> str:
     return _EPISODE_URL_TEMPLATE.format(mid=mid) if mid is not None else raw_link
 
 
+def canonical_audio_url(url: str) -> str:
+    """``url`` at PBC's public audio host, when it names the same object by its S3 address."""
+    if url.startswith(_S3_AUDIO_PREFIX):
+        return _CDN_AUDIO_PREFIX + url.removeprefix(_S3_AUDIO_PREFIX)
+    return url
+
+
 def _entry_to_item(entry: Any) -> tuple[SermonItem, int, str | None]:
     """Convert a feedparser entry into ``(item, weekday, mid)``."""
     raw_title = (entry.get("title") or "").strip()
@@ -127,7 +138,7 @@ def _entry_to_item(entry: Any) -> tuple[SermonItem, int, str | None]:
         preached_on=preached_on,
         feed_published_at=None,  # PBC's own pubDate is a placeholder; see module docstring
         episode_url=episode_url,
-        audio_url=entry_audio_url(entry),
+        audio_url=canonical_audio_url(entry_audio_url(entry)),
         blurb=(entry.get("summary") or "").strip(),
     )
     return item, weekday, _mid_from_url(episode_url)
