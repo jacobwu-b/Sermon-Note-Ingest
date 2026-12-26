@@ -1,3 +1,5 @@
+from datetime import date
+
 from poller.sources import westgate
 from poller.sources.westgate import WestgateAdapter, _parse_title, is_main_sunday_sermon
 
@@ -9,6 +11,12 @@ def test_parse_title_extracts_series_title_and_date():
     assert title == "To Whom Shall We Go"
     assert series == "The Gospel of John (Part 2)"
     assert service_date.isoformat() == "2026-08-16"
+
+
+def test_parse_title_reads_every_common_september_abbreviation():
+    for month in ("Sep", "Sep.", "Sept", "Sept.", "September"):
+        raw = f"The Pace Of Peace | Come to Me | {month} 6, 2026"
+        assert _parse_title(raw) == ("Come to Me", "The Pace Of Peace", date(2026, 9, 6)), month
 
 
 def test_parse_title_tolerates_irregular_spacing_around_the_separators():
