@@ -1,9 +1,10 @@
-"""Outcome-level discovery checks: a missed Sunday, or a feed that keeps failing (ADR-0025).
+"""Outcome-level checks: a missed Sunday, a failing feed, or a failing audio download (ADR-0025).
 
 Discovery fails in ways that each look like "no new sermon this week" — a feed that defers
 every run, one that parses to nothing, a classifier that rejects the real sermon. Rather than
 guard each cause, this asserts the outcome: every church has a sermon for every Sunday its
-publish grace has passed, and its feed is healthy. Each incident alerts once; the state that
+publish grace has passed, its feed is healthy, and no sermon it lists is stuck behind audio
+that won't download. Each incident alerts once; the state that
 remembers which incidents have already alerted is a plain dict that ``poller.store`` persists.
 
 Everything here is pure: the runner gathers the inputs and does the sending and saving.
@@ -16,16 +17,29 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from typing import Any
 
+from poller import store
 from poller.sources.base import ExcludedItem
 from poller.sources.common import sunday_on_or_before
 
 # Not measured: deferrals are only logged, so there is no history to size this from.
 FEED_FAILING_AFTER = timedelta(hours=6)
+# transcribe.yml retries about every 15 minutes, so this is many failed attempts, not one.
+DOWNLOAD_FAILING_AFTER = timedelta(hours=6)
 
 MISSING_SUNDAY = "missing_sunday"
 FEED_FAILING = "feed_failing"
+DOWNLOAD_FAILING = "download_failing"
 
 State = dict[str, dict[str, Any]]
+
+
+@dataclass(frozen=True)
+class FailedDownload:
+    """A sermon still waiting on audio whose last download attempt failed."""
+
+    guid: str
+    title: str | None
+    audio_url: str | None
 
 
 @dataclass(frozen=True)
@@ -42,6 +56,7 @@ class ChurchStatus:
     feed_healthy: bool | None
     snoozed_until: date | None = None
     excluded: tuple[ExcludedItem, ...] = ()
+    failed_downloads: tuple[FailedDownload, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -51,6 +66,7 @@ class Alert:
     subject: str
     lines: tuple[str, ...]
     sunday: date | None = None
+    guids: tuple[str, ...] = ()
 
 
 def latest_due_sunday(now: datetime, publish_grace: timedelta) -> date:
@@ -74,6 +90,16 @@ def newest_preached_on(records: Mapping[str, Mapping[str, Any]], *, on_or_before
         if newest is None or when > newest:
             newest = when
     return newest
+
+
+def failed_downloads(records: Mapping[str, Mapping[str, Any]]) -> tuple[FailedDownload, ...]:
+    """The records still pending transcription because their audio would not download."""
+    return tuple(
+        FailedDownload(guid, record.get("title"), record.get("audio_url"))
+        for guid, record in records.items()
+        if record.get("transcription_status") is None
+        and record.get("transcription_last_error") == store.DOWNLOAD_ERROR
+    )
 
 
 def evaluate(statuses: Iterable[ChurchStatus], state: State, *, now: datetime) -> tuple[list[Alert], State]:
@@ -110,6 +136,10 @@ def evaluate(statuses: Iterable[ChurchStatus], state: State, *, now: datetime) -
                     )
                 )
 
+        alert = _download_failing(status, entry, now)
+        if alert is not None:
+            alerts.append(alert)
+
         if entry:
             next_state[status.name] = entry
         else:
@@ -145,6 +175,39 @@ def _missing_sunday(status: ChurchStatus, entry: Mapping[str, Any], now: datetim
     )
 
 
+def _download_failing(status: ChurchStatus, entry: dict[str, Any], now: datetime) -> Alert | None:
+    """Bring ``entry``'s download incidents up to date; one alert for every sermon newly due."""
+    known = entry.pop("downloads_failing", {})
+    incidents = {
+        failed.guid: known.get(failed.guid, {"since": now.isoformat()}) for failed in status.failed_downloads
+    }
+    if incidents:
+        entry["downloads_failing"] = incidents
+    due = [
+        failed
+        for failed in status.failed_downloads
+        if not incidents[failed.guid].get("alerted")
+        and now - datetime.fromisoformat(incidents[failed.guid]["since"]) >= DOWNLOAD_FAILING_AFTER
+    ]
+    if not due:
+        return None
+    noun = "sermon" if len(due) == 1 else "sermons"
+    return Alert(
+        church=status.name,
+        kind=DOWNLOAD_FAILING,
+        subject=f"Transcription: audio for {len(due)} {status.name} {noun} won't download",
+        lines=(
+            *(
+                f"{failed.title or '(untitled)'} ({failed.guid}): failing since "
+                f"{incidents[failed.guid]['since']}, {failed.audio_url}"
+                for failed in due
+            ),
+            "Each is retried on every transcribe run, and has no transcript until its download succeeds.",
+        ),
+        guids=tuple(failed.guid for failed in due),
+    )
+
+
 def _excluded_since(status: ChurchStatus, sunday: date) -> list[str]:
     """One line per excluded item dated on or after ``sunday``, the likeliest dropped sermons."""
     # A feed not read this tick says nothing about what it excluded.
@@ -165,4 +228,9 @@ def mark_alerted(state: State, alert: Alert) -> State:
         entry["missing_alerted_for"] = alert.sunday.isoformat()
     elif alert.kind == FEED_FAILING:
         entry["failing_alerted"] = True
+    elif alert.kind == DOWNLOAD_FAILING:
+        entry["downloads_failing"] = {
+            guid: {**incident, "alerted": True} if guid in alert.guids else incident
+            for guid, incident in entry["downloads_failing"].items()
+        }
     return {**state, alert.church: entry}

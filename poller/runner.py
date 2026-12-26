@@ -212,19 +212,18 @@ def check_discovery(
     """
     snoozes = store.load_alert_snoozes()
     tick = datetime.fromisoformat(now())
+    ledgers = {name: store.load(name) for name in church_names if name in ADAPTERS}
     statuses = [
         discovery_health.ChurchStatus(
             name=name,
             publish_grace=ADAPTERS[name].publish_grace,
-            newest_preached_on=discovery_health.newest_preached_on(
-                store.load(name), on_or_before=tick.date()
-            ),
+            newest_preached_on=discovery_health.newest_preached_on(records, on_or_before=tick.date()),
             feed_healthy=health.get(name),
             snoozed_until=date.fromisoformat(snoozes[name]) if name in snoozes else None,
             excluded=tuple(excluded.get(name, ())),
+            failed_downloads=discovery_health.failed_downloads(records),
         )
-        for name in church_names
-        if name in ADAPTERS
+        for name, records in ledgers.items()
     ]
     state = store.load_alert_state()
     alerts, next_state = discovery_health.evaluate(statuses, state, now=tick)
