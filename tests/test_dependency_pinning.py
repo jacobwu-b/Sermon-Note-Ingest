@@ -8,8 +8,11 @@ not a convention to remember (CLAUDE.md §6 "Controls").
 import ast
 import re
 import sys
-from importlib.metadata import packages_distributions
+from importlib.metadata import distributions, packages_distributions
 from pathlib import Path
+
+from packaging.markers import default_environment
+from packaging.requirements import Requirement
 
 REPO_ROOT = Path(__file__).parent.parent
 WORKFLOWS_DIR = REPO_ROOT / ".github" / "workflows"
@@ -190,6 +193,31 @@ def test_every_third_party_import_on_the_poll_path_is_in_the_poll_lock() -> None
         if not {_normalize(d) for d in module_to_dists.get(module, [])} & locked
     }
     assert not missing, f"imported on poll.yml's path but not in requirements-poll.txt: {missing}"
+
+
+def test_the_locks_satisfy_macos_only_requirements() -> None:
+    # The locks are resolved for Linux, so a requirement marked for macOS never constrains
+    # them there: Linux CI stays green while the documented install fails on a Mac.
+    mac = default_environment() | {
+        "sys_platform": "darwin",
+        "platform_system": "Darwin",
+        "platform_machine": "arm64",
+        "extra": "",
+    }
+    locked = _locked_versions("requirements-dev.txt")
+    checked, broken = 0, []
+    for dist in distributions():
+        if locked.get(_normalize(dist.name)) != dist.version:
+            continue
+        for requirement in map(Requirement, dist.requires or []):
+            if requirement.marker and not requirement.marker.evaluate(mac):
+                continue
+            checked += 1
+            pin = locked.get(_normalize(requirement.name))
+            if pin is None or not requirement.specifier.contains(pin, prereleases=True):
+                broken.append(f"{dist.name} needs {requirement}, locked: {pin}")
+    assert checked, "found no installed locked package to check"
+    assert not broken, broken
 
 
 def test_poll_lock_carries_no_transcription_dependency() -> None:
