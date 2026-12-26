@@ -1,7 +1,7 @@
 # Discovery alerts
 
-Each poll checks every church for a missed Sunday and for a feed that keeps failing, and emails
-once per incident (ADR-0025: `docs/decisions/0025-discovery-absence-alerts.md`).
+Each poll checks every church for a missed Sunday, a feed that keeps failing, and a sermon whose
+audio keeps failing to download, and emails once per incident (ADR-0025: `docs/decisions/0025-discovery-absence-alerts.md`).
 
 ## `state.json`
 
@@ -10,6 +10,8 @@ Written by `poller.store` only; don't edit it. It records which incidents have a
 - `missing_alerted_for`: the Sunday the last missing-sermon alert was for.
 - `failing_since` / `failing_alerted`: when the current feed failure started, and whether it has
   alerted. Cleared by the next healthy poll.
+- `downloads_failing`: per sermon guid, when its audio download started failing (`since`) and
+  whether that has alerted (`alerted`). Cleared once the sermon stops waiting on a failed download.
 
 ## `snooze.json`
 

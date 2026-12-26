@@ -584,6 +584,26 @@ def test_run_alerts_once_a_feed_has_parsed_empty_for_six_hours(tmp_path, monkeyp
     assert len(sent) == 1
 
 
+def test_run_alerts_once_a_sermons_audio_download_has_failed_for_six_hours(
+    tmp_path, monkeypatch, church_table
+):
+    sent = _alert_setup(tmp_path, monkeypatch, church_table, items=[_dated("g1", "2026-10-25")])
+    _at(monkeypatch, _THU)
+    assert runner.run(church_names=None, backfill=False) is True
+    records = store.load("fake")
+    store.mark_download_failed(records["g1"])
+    store.save("fake", records)
+
+    assert runner.run(church_names=None, backfill=False) is True
+    _at(monkeypatch, _THU + timedelta(hours=6))
+    assert runner.run(church_names=None, backfill=False) is False
+    assert len(sent) == 1
+    assert "g1" in " ".join(sent[0][1])
+    _at(monkeypatch, _THU + timedelta(hours=7))
+    assert runner.run(church_names=None, backfill=False) is True
+    assert len(sent) == 1
+
+
 def test_run_alert_state_lands_under_data_for_poll_yml_to_commit(tmp_path, monkeypatch, church_table):
     _alert_setup(tmp_path, monkeypatch, church_table, items=[], deferred=True)
     _at(monkeypatch, _THU)

@@ -1,7 +1,8 @@
+import copy
 from datetime import UTC, date, datetime, timedelta
 
 from poller import discovery_health
-from poller.discovery_health import ChurchStatus
+from poller.discovery_health import ChurchStatus, FailedDownload
 from poller.sources.base import ExcludedItem
 
 # Thursday after Westgate's 2026-10-25 sermon was dropped; its newest ledgered sermon was 10-18.
@@ -16,6 +17,7 @@ def _status(
     feed_healthy: bool | None = True,
     snoozed_until: date | None = None,
     excluded: tuple[ExcludedItem, ...] = (),
+    failed_downloads: tuple[FailedDownload, ...] = (),
 ) -> ChurchStatus:
     return ChurchStatus(
         name=name,
@@ -24,6 +26,7 @@ def _status(
         feed_healthy=feed_healthy,
         snoozed_until=snoozed_until,
         excluded=excluded,
+        failed_downloads=failed_downloads,
     )
 
 
@@ -256,3 +259,105 @@ def test_the_state_of_a_church_no_longer_selected_is_kept():
     other = {"menlo": {"missing_alerted_for": "2026-10-18"}}
     _, state = _evaluate([_status(newest=date(2026, 10, 25))], other)
     assert state == other
+
+
+# --- audio download failing ---
+
+_JOY = FailedDownload(
+    guid="https://pbc.org?enmse_mid=4713",
+    title="Fullness of Joy",
+    audio_url="https://s3.us-west-2.amazonaws.com/cdn.pbc.org/Main_Service/2026/12/13/Sermon.mp3",
+)
+_PEACE = FailedDownload(
+    guid="https://pbc.org?enmse_mid=4711",
+    title="Peace in the Storm",
+    audio_url="https://s3.us-west-2.amazonaws.com/cdn.pbc.org/Main_Service/2026/12/06/Sermon.mp3",
+)
+
+
+def _stuck(*downloads: FailedDownload) -> ChurchStatus:
+    # Nothing missing and a healthy feed, so only the download check can fire.
+    return _status("pbc", newest=date(2026, 10, 25), failed_downloads=downloads)
+
+
+def test_failed_downloads_are_the_pending_records_whose_last_error_was_the_download():
+    record = {"title": "Fullness of Joy", "audio_url": _JOY.audio_url}
+    records = {
+        _JOY.guid: {**record, "transcription_status": None, "transcription_last_error": "audio_download"},
+        "never-tried": {**record, "transcription_status": None, "transcription_last_error": None},
+        "never-stamped": record,
+        "failed": {**record, "transcription_status": "failed", "transcription_last_error": "transcription"},
+        "done": {**record, "transcription_status": "done", "transcription_last_error": "audio_download"},
+    }
+    assert discovery_health.failed_downloads(records) == (_JOY,)
+
+
+def test_a_download_failing_for_just_under_six_hours_raises_nothing():
+    alerts, state = _evaluate([_stuck(_JOY)])
+    assert alerts == []
+    alerts, _ = _evaluate([_stuck(_JOY)], state, now=_THU + timedelta(hours=6) - timedelta(seconds=1))
+    assert alerts == []
+
+
+def test_a_download_failing_for_six_hours_raises_one_alert_naming_the_sermon_its_url_and_the_start():
+    _, state = _evaluate([_stuck(_JOY)])
+    alerts, state = _evaluate([_stuck(_JOY)], state, now=_THU + timedelta(hours=6))
+
+    assert [(a.church, a.kind) for a in alerts] == [("pbc", "download_failing")]
+    text = " ".join(alerts[0].lines)
+    for expected in (_JOY.title, _JOY.guid, _JOY.audio_url, _THU.isoformat()):
+        assert expected in text
+
+    state = _send_all(alerts, state)
+    alerts, after = _evaluate([_stuck(_JOY)], state, now=_THU + timedelta(days=3))
+    assert alerts == []
+    assert after == state
+
+
+def test_an_unsent_download_alert_is_raised_again_on_the_next_tick():
+    _, state = _evaluate([_stuck(_JOY)])
+    _, state = _evaluate([_stuck(_JOY)], state, now=_THU + timedelta(hours=6))
+    alerts, _ = _evaluate([_stuck(_JOY)], state, now=_THU + timedelta(hours=6, minutes=5))
+    assert [a.kind for a in alerts] == ["download_failing"]
+
+
+def test_downloads_stuck_together_share_one_alert_and_a_later_one_gets_its_own():
+    _, state = _evaluate([_stuck(_JOY, _PEACE)])
+    alerts, _ = _evaluate([_stuck(_JOY, _PEACE)], state, now=_THU + timedelta(hours=6))
+    assert len(alerts) == 1
+    assert _JOY.guid in " ".join(alerts[0].lines) and _PEACE.guid in " ".join(alerts[0].lines)
+
+    _, state = _evaluate([_stuck(_JOY)])
+    alerts, state = _evaluate([_stuck(_JOY, _PEACE)], state, now=_THU + timedelta(hours=6))
+    assert _PEACE.guid not in " ".join(alerts[0].lines)
+    state = _send_all(alerts, state)
+    alerts, _ = _evaluate([_stuck(_JOY, _PEACE)], state, now=_THU + timedelta(hours=12))
+    assert len(alerts) == 1
+    assert _PEACE.guid in " ".join(alerts[0].lines)
+    assert _JOY.guid not in " ".join(alerts[0].lines)
+
+
+def test_a_download_that_succeeds_clears_its_incident_and_a_later_failure_starts_a_new_one():
+    _, state = _evaluate([_stuck(_JOY)])
+    alerts, state = _evaluate([_stuck(_JOY)], state, now=_THU + timedelta(hours=6))
+    state = _send_all(alerts, state)
+
+    alerts, state = _evaluate([_stuck()], state, now=_THU + timedelta(hours=7))
+    assert alerts == []
+    assert state == {}
+
+    restart = _THU + timedelta(hours=8)
+    alerts, state = _evaluate([_stuck(_JOY)], state, now=restart)
+    assert alerts == []
+    alerts, _ = _evaluate([_stuck(_JOY)], state, now=restart + timedelta(hours=6))
+    assert [a.kind for a in alerts] == ["download_failing"]
+
+
+def test_download_checks_do_not_mutate_the_state_they_were_given():
+    _, state = _evaluate([_stuck(_JOY)])
+    snapshot = copy.deepcopy(state)
+    alerts, due = _evaluate([_stuck(_JOY, _PEACE)], state, now=_THU + timedelta(hours=6))
+    assert state == snapshot
+    snapshot = copy.deepcopy(due)
+    discovery_health.mark_alerted(due, alerts[0])
+    assert due == snapshot
