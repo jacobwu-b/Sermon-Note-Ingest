@@ -64,6 +64,7 @@ def _parse_title(raw_title: str) -> tuple[str, str | None, date | None]:
 
 def _parse_title_date(text: str) -> date | None:
     """``text`` (``"<month> <day> <year>"``) as a date, with the month full or abbreviated."""
+    text = re.sub(r"^Sept\b", "Sep", text)  # %b knows only "Sep"
     for fmt in _TITLE_DATE_FMTS:
         try:
             # Only the calendar date is kept (.date() below), so the naive instant

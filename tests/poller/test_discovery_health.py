@@ -84,8 +84,20 @@ def test_newest_preached_on_ignores_a_date_after_today_so_a_typo_cannot_cover_ev
 
 
 def test_newest_preached_on_counts_a_sermon_dated_today():
-    records = {"a": {"preached_on": "2026-10-29"}}
-    assert discovery_health.newest_preached_on(records, on_or_before=date(2026, 10, 29)) == date(2026, 10, 29)
+    records = {"a": {"preached_on": "2026-10-25"}}
+    assert discovery_health.newest_preached_on(records, on_or_before=date(2026, 10, 25)) == date(2026, 10, 25)
+
+
+def test_newest_preached_on_skips_a_midweek_service_so_it_cannot_cover_a_missing_sunday():
+    records = {
+        "joy": {"preached_on": "2026-12-13"},
+        "christmas-eve": {"preached_on": "2026-12-25"},
+    }
+    newest = discovery_health.newest_preached_on(records, on_or_before=date(2026, 12, 26))
+    assert newest == date(2026, 12, 13)
+
+    alerts, _ = _evaluate([_status(newest=newest)], now=datetime(2026, 12, 26, tzinfo=UTC))
+    assert [a.sunday for a in alerts] == [date(2026, 12, 20)]
 
 
 def test_newest_preached_on_is_none_for_a_ledger_with_no_dated_sermon():

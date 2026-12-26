@@ -75,9 +75,10 @@ def latest_due_sunday(now: datetime, publish_grace: timedelta) -> date:
 
 
 def newest_preached_on(records: Mapping[str, Mapping[str, Any]], *, on_or_before: date) -> date | None:
-    """The latest parseable ``preached_on`` no later than ``on_or_before``, or ``None`` if none.
+    """The latest Sunday ``preached_on`` no later than ``on_or_before``, or ``None`` if none.
 
     A date after today can only be a typo, and counting it would cover every Sunday up to it.
+    A midweek service (Christmas, Good Friday) is no evidence the Sunday before it was found.
     """
     newest = None
     for record in records.values():
@@ -85,7 +86,7 @@ def newest_preached_on(records: Mapping[str, Mapping[str, Any]], *, on_or_before
             when = date.fromisoformat(record.get("preached_on") or "")
         except ValueError:
             continue
-        if when > on_or_before:
+        if when > on_or_before or when != sunday_on_or_before(when):
             continue
         if newest is None or when > newest:
             newest = when
@@ -165,7 +166,7 @@ def _missing_sunday(status: ChurchStatus, entry: Mapping[str, Any], now: datetim
         subject=f"Discovery: no sermon from {status.name} for Sunday {sunday.isoformat()}",
         lines=(
             (
-                f"{status.name}: the newest ledgered sermon is {status.newest_preached_on.isoformat()}; "
+                f"{status.name}: the newest ledgered Sunday sermon is {status.newest_preached_on.isoformat()}; "
                 f"one for {sunday.isoformat()} was due within {status.publish_grace} of that Sunday."
             ),
             "Check the feed for an item the adapter excluded, or snooze the church in data/alerts/snooze.json.",
