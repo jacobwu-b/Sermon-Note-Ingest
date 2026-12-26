@@ -46,9 +46,6 @@ labels:
   - name: snoozed
     color: c5def5
     description: Closed and held until its snooze-until date; see .claude/skills/snooze-issue
-  - name: "queue:ready"
-    color: 0e8a16
-    description: Approved and green — waiting for the merge train to serialize it onto main
 
 # NOTE: `main`'s protections are NOT managed here.
 #

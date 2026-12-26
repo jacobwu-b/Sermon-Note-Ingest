@@ -137,3 +137,56 @@ def test_ruleset_drift_check_fails_when_a_declared_rule_is_missing_live(tmp_path
 
 def test_documented_ruleset_declares_the_codeql_rule_main_enforces():
     assert "code_scanning" in DOCUMENTED_TYPES
+
+
+MERGE_CALL = re.compile(r"\bgh pr merge\b|/update-branch\b")
+
+
+def _swallowed_merge_calls(text: str) -> list[str]:
+    """Merge or branch-update commands whose failure cannot fail the step."""
+    commands = re.sub(r"\\\n\s*", " ", text).splitlines()
+    swallowed = [c.strip() for c in commands if MERGE_CALL.search(c) and "||" in c]
+    if MERGE_CALL.search(text) and re.search(r"^\s*continue-on-error:\s*true", text, re.MULTILINE):
+        swallowed.append("continue-on-error: true")
+    return swallowed
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        'gh pr merge "$n" --auto --squash || true\n',
+        'gh api -X PUT "repos/$REPO/pulls/$n/update-branch" || \\\n  echo "::notice::nothing to do"\n',
+        '- run: gh pr merge --auto --squash "$PR_URL"\n  continue-on-error: true\n',
+    ],
+)
+def test_swallowed_merge_calls_are_detected(text: str):
+    assert _swallowed_merge_calls(text)
+
+
+@pytest.mark.parametrize("workflow", WORKFLOWS, ids=lambda p: p.name)
+def test_no_workflow_swallows_a_failed_merge_or_branch_update(workflow: Path):
+    # A refused write that exits zero reads as a merge that is merely slow.
+    assert not _swallowed_merge_calls(workflow.read_text())
+
+
+def test_some_workflow_still_merges():
+    assert any(MERGE_CALL.search(wf.read_text()) for wf in WORKFLOWS), "the check above is vacuous"
+
+
+def test_every_workflow_file_named_in_the_governance_files_exists():
+    # Top level only: workflow comments also name workflows that live in other repos.
+    existing = {p.name for p in GITHUB_DIR.rglob("*.yml")}
+    dangling = {
+        f"{path.relative_to(REPO_ROOT)}: {name}"
+        for path in GITHUB_DIR.iterdir()
+        if path.is_file()
+        for name in re.findall(r"[\w-]+\.yml\b", path.read_text())
+        if name not in existing
+    }
+    assert not dangling, f"references to workflows that do not exist: {sorted(dangling)}"
+
+
+def test_merge_queue_label_is_declared_only_if_a_workflow_consumes_it():
+    # A label promising an automatic merge that nothing performs strands the PR wearing it.
+    consumed = any("queue:ready" in wf.read_text() for wf in WORKFLOWS)
+    assert ("queue:ready" in (GITHUB_DIR / "settings.yml").read_text()) == consumed
