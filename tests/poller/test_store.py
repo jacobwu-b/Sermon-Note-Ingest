@@ -134,6 +134,7 @@ def test_mark_transcribed_sets_exactly_its_own_fields():
         transcript_hash="deadbeef",
         transcribed_at="2026-09-06T12:00:00+00:00",
         profile={"model": "large-v3", "domain_prompt": True},
+        transcribed_audio_url=None,
     )
     assert record["transcription_status"] == "done"
     assert record["content_path"] == "transcripts/menlo/2026-09-06_hear-and-do_g1.txt"
@@ -161,7 +162,12 @@ _FULL_PROFILE = {
 def test_mark_transcribed_records_every_decoding_profile_field():
     record = store.item_to_record(_item(), first_seen_at="now", feed_published_at=None)
     store.mark_transcribed(
-        record, content_path="x", transcript_hash="h", transcribed_at="t", profile=_FULL_PROFILE
+        record,
+        content_path="x",
+        transcript_hash="h",
+        transcribed_at="t",
+        profile=_FULL_PROFILE,
+        transcribed_audio_url=None,
     )
     assert {key: record[f"transcription_{key}"] for key in store.PROFILE_KEYS} == _FULL_PROFILE
 
@@ -169,7 +175,12 @@ def test_mark_transcribed_records_every_decoding_profile_field():
 def test_mark_transcribed_records_a_missing_profile_field_as_unknown():
     record = store.item_to_record(_item(), first_seen_at="now", feed_published_at=None)
     store.mark_transcribed(
-        record, content_path="x", transcript_hash="h", transcribed_at="t", profile={"model": "large-v3"}
+        record,
+        content_path="x",
+        transcript_hash="h",
+        transcribed_at="t",
+        profile={"model": "large-v3"},
+        transcribed_audio_url=None,
     )
     assert record["transcription_model"] == "large-v3"
     assert record["transcription_beam_size"] is None
@@ -179,7 +190,12 @@ def test_mark_transcribed_refuses_a_profile_field_the_ledger_does_not_know():
     record = store.item_to_record(_item(), first_seen_at="now", feed_published_at=None)
     with pytest.raises(ValueError, match="temperature"):
         store.mark_transcribed(
-            record, content_path="x", transcript_hash="h", transcribed_at="t", profile={"temperature": 0.0}
+            record,
+            content_path="x",
+            transcript_hash="h",
+            transcribed_at="t",
+            profile={"temperature": 0.0},
+            transcribed_audio_url=None,
         )
     assert record["transcription_status"] is None
 
@@ -192,6 +208,7 @@ def test_mark_transcribed_records_a_transcript_adopted_from_content():
         transcript_hash="deadbeef",
         transcribed_at="2026-09-19T15:49:16+00:00",
         profile=None,
+        transcribed_audio_url=None,
         adopted=True,
     )
     assert record["transcript_adopted"] is True
@@ -214,6 +231,7 @@ def test_mark_transcribed_records_the_audio_hash_of_a_whisper_transcript():
         transcript_hash="h",
         transcribed_at="t",
         profile=_FULL_PROFILE,
+        transcribed_audio_url=None,
         audio_sha256=_AUDIO,
     )
     assert record["audio_sha256"] == _AUDIO
@@ -228,6 +246,7 @@ def test_mark_transcribed_records_which_guid_a_copied_transcript_came_from():
         transcript_hash="h",
         transcribed_at="t",
         profile=_FULL_PROFILE,
+        transcribed_audio_url=None,
         audio_sha256=_AUDIO,
         copied_from="g1",
     )
@@ -253,6 +272,7 @@ def test_mark_transcribed_records_the_transcripts_quality_counts():
         transcript_hash="h",
         transcribed_at="t",
         profile=_FULL_PROFILE,
+        transcribed_audio_url=None,
         quality=_COUNTS,
     )
     assert {key: record[f"transcript_{key}"] for key in store.QUALITY_KEYS} == _COUNTS
@@ -262,7 +282,13 @@ def test_mark_transcribed_records_the_transcripts_quality_counts():
 def test_an_adopted_transcript_records_its_quality_as_not_scored():
     record = store.item_to_record(_item(), first_seen_at="now", feed_published_at=None)
     store.mark_transcribed(
-        record, content_path="x", transcript_hash="h", transcribed_at="t", profile=None, adopted=True
+        record,
+        content_path="x",
+        transcript_hash="h",
+        transcribed_at="t",
+        profile=None,
+        transcribed_audio_url=None,
+        adopted=True,
     )
     assert {key: record[f"transcript_{key}"] for key in store.QUALITY_KEYS} == dict.fromkeys(
         store.QUALITY_KEYS
@@ -279,6 +305,7 @@ def test_mark_transcribed_refuses_a_quality_count_the_ledger_does_not_know():
             transcript_hash="h",
             transcribed_at="t",
             profile=None,
+            transcribed_audio_url=None,
             quality={"wpm": 150},
         )
     assert record["transcription_status"] is None
@@ -286,7 +313,14 @@ def test_mark_transcribed_refuses_a_quality_count_the_ledger_does_not_know():
 
 def test_a_record_saved_before_quality_counts_existed_reads_as_not_scored():
     record = store.item_to_record(_item(), first_seen_at="now", feed_published_at=None)
-    store.mark_transcribed(record, content_path="x", transcript_hash="h", transcribed_at="t", profile=None)
+    store.mark_transcribed(
+        record,
+        content_path="x",
+        transcript_hash="h",
+        transcribed_at="t",
+        profile=None,
+        transcribed_audio_url=None,
+    )
     for key in store.QUALITY_KEYS:
         del record[f"transcript_{key}"]
     assert store.transcript_quality(record) is None
@@ -301,6 +335,7 @@ def test_a_successful_transcription_clears_the_earlier_failure_reason():
         transcript_hash="deadbeef",
         transcribed_at="2026-09-06T12:00:00+00:00",
         profile={"model": "large-v3", "domain_prompt": True},
+        transcribed_audio_url=None,
     )
     assert record["transcription_last_error"] is None
 
@@ -321,6 +356,7 @@ def test_mark_download_failed_never_overwrites_a_settled_record():
         transcript_hash="deadbeef",
         transcribed_at="2026-09-06T12:00:00+00:00",
         profile={"model": "large-v3", "domain_prompt": True},
+        transcribed_audio_url=None,
     )
     store.mark_download_failed(record)
     assert record["transcription_last_error"] is None
@@ -370,6 +406,7 @@ def test_refresh_record_never_touches_first_seen_at_feed_published_at_or_progres
         transcript_hash="abc",
         transcribed_at="2026-01-03T00:00:00+00:00",
         profile={"model": "large-v3", "domain_prompt": True},
+        transcribed_audio_url=None,
     )
 
     store.refresh_record(record, _item(preached_on="2026-09-06"))
@@ -390,6 +427,7 @@ def test_refresh_record_freezes_title_once_transcription_is_done_but_not_other_f
         transcript_hash="abc",
         transcribed_at="now",
         profile={"model": "large-v3", "domain_prompt": True},
+        transcribed_audio_url=None,
     )
 
     renamed_and_rotated = _item(preached_on="2026-09-06").__class__(
@@ -661,6 +699,7 @@ def _done_record(**profile) -> dict:
         transcript_hash="oldhash",
         transcribed_at="2026-09-20T12:00:00+00:00",
         profile={**_RUNNING, "hotwords": None, **profile},
+        transcribed_audio_url=None,
         quality={"words": 5000, "loop_words": 120, "credit_hits": 1, "hotword_pairs": 0},
     )
     return record

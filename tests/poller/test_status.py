@@ -79,6 +79,7 @@ def test_a_transcribed_sermon_carries_its_instants_and_no_error():
         transcript_hash="2ce57804",
         transcribed_at="2026-09-27T21:34:56+00:00",
         profile={"model": "large-v3", "domain_prompt": True},
+        transcribed_audio_url=None,
     )
     store.save("menlo", {record["guid"]: record})
 
@@ -146,6 +147,7 @@ def test_a_scored_transcript_reports_the_flags_its_counts_trip(counts, flags):
         transcript_hash="h",
         transcribed_at="t",
         profile=None,
+        transcribed_audio_url=None,
         quality=counts,
     )
     store.save("menlo", {record["guid"]: record})
@@ -164,11 +166,17 @@ def test_a_record_never_scored_reports_null_quality_flags():
         transcript_hash="h",
         transcribed_at="t",
         profile=None,
+        transcribed_audio_url=None,
         adopted=True,
     )
     legacy = _record("menlochurchvideo.podbean.com/legacy-done", preached_on="2025-01-05")
     store.mark_transcribed(
-        legacy, content_path="transcripts/menlo/z.txt", transcript_hash="h", transcribed_at="t", profile=None
+        legacy,
+        content_path="transcripts/menlo/z.txt",
+        transcript_hash="h",
+        transcribed_at="t",
+        profile=None,
+        transcribed_audio_url=None,
     )
     for key in store.QUALITY_KEYS:
         del legacy[f"transcript_{key}"]
@@ -223,6 +231,7 @@ def test_main_pushes_the_status_file_and_transcript_index_in_one_push():
         transcript_hash="2ce57804",
         transcribed_at="2026-09-27T21:34:56+00:00",
         profile={"model": "large-v3", "domain_prompt": False},
+        transcribed_audio_url=None,
     )
     store.save("menlo", {record["guid"]: record})
     pushed: list[dict[str, str]] = []
@@ -251,6 +260,7 @@ def test_every_shape_the_projection_emits_fits_contents_schema():
         transcript_hash="h",
         transcribed_at="2026-09-27T21:34:56+00:00",
         profile=None,
+        transcribed_audio_url=None,
         quality=_LOOPED,
     )
     failing = _record("menlochurchvideo.podbean.com/failing", preached_on="2026-10-04")

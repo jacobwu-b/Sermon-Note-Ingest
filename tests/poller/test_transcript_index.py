@@ -218,6 +218,7 @@ def test_sha256_is_the_hash_of_the_transcript_bytes_at_path():
         transcript_hash=transcribe.transcript_hash(text),
         transcribed_at="2026-09-27T21:34:56+00:00",
         profile={"model": "large-v3", "domain_prompt": False},
+        transcribed_audio_url=None,
         adopted=False,
     )
     store.save("menlo", {record["guid"]: record})

@@ -299,11 +299,11 @@ def mark_transcribed(
     transcript_hash: str,
     transcribed_at: str,
     profile: Mapping[str, Any] | None,
+    transcribed_audio_url: str | None,
     adopted: bool = False,
     quality: Mapping[str, int] | None = None,
     audio_sha256: str | None = None,
     copied_from: str | None = None,
-    transcribed_audio_url: str | None = None,
 ) -> None:
     """Advance ``record`` to transcribed, recording where its text landed in Content.
 
@@ -321,6 +321,7 @@ def mark_transcribed(
     didn't download it. ``copied_from`` names the guid whose transcript of byte-identical
     audio was reused instead of running the model (ADR-0028). ``transcribed_audio_url`` is
     the enclosure the text came from, ``None`` when unknown, as for an adopted copy (ADR-0031).
+    It has no default: a caller that forgot it would switch off re-post detection unnoticed.
     """
     profile = profile or {}
     quality = quality or {}

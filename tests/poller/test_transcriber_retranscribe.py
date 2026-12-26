@@ -114,6 +114,7 @@ def _done(guid: str, *, profile: dict | None = None, preached_on: str = "2026-09
         transcript_hash=_OLD_HASH,
         transcribed_at="2026-09-20T12:00:00+00:00",
         profile=_OLD_PROFILE if profile is None else profile,
+        transcribed_audio_url=None,
     )
     return record
 
@@ -160,6 +161,7 @@ def test_an_adopted_transcript_with_an_unknown_profile_is_selected():
         transcript_hash="h",
         transcribed_at="t",
         profile=None,
+        transcribed_audio_url=None,
         adopted=True,
     )
     assert _selected({"g": record}) == ["g"]

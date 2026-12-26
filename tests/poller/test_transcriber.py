@@ -70,6 +70,7 @@ def test_select_pending_skips_done_failed_and_unfetchable():
         transcript_hash="h",
         transcribed_at="t",
         profile={"model": "large-v3", "domain_prompt": True},
+        transcribed_audio_url=None,
     )
     store.mark_transcription_failed(records["failed"], error="transcription")
 
@@ -755,6 +756,7 @@ def test_count_in_scope_is_zero_when_nothing_is_pending(tmp_path, monkeypatch):
         transcript_hash="h",
         transcribed_at="t",
         profile={"model": "large-v3", "domain_prompt": True},
+        transcribed_audio_url=None,
     )
     store.save("menlo", records)
 
@@ -1195,6 +1197,7 @@ def _np_transcribed(
         transcript_hash=transcribe.transcript_hash(_ORIGINAL_TEXT),
         transcribed_at="2026-10-18T20:40:00+00:00",
         profile=dataclasses.asdict(_PROFILE),
+        transcribed_audio_url=None,
         quality=_ORIGINAL_COUNTS,
         audio_sha256=audio_sha256,
         copied_from=copied_from,
@@ -1516,6 +1519,7 @@ def test_run_threads_hash_audio_through_to_each_church(tmp_path, monkeypatch):
         transcript_hash="h",
         transcribed_at="t",
         profile=None,
+        transcribed_audio_url=None,
     )
     newer = _record("g2", preached_on="2026-10-18", audio_url="https://example.org/newer.mp3")
     newer["title"] = older["title"]
@@ -1601,6 +1605,29 @@ def test_select_pending_picks_a_done_record_whose_feed_now_serves_other_audio():
     records = {"reposted": reposted, "unchanged": unchanged, "unknown": unknown, "held": held}
 
     assert [guid for guid, _ in transcriber._select_pending(records)] == ["reposted"]
+
+
+def test_a_new_transcript_records_its_enclosure_so_a_later_repost_is_selected(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "DATA_DIR", tmp_path)
+    records = {_SEAT: _record(_SEAT, preached_on="2026-11-15", audio_url=_OLD_URL)}
+
+    ok = transcriber.transcribe_church(
+        "pbc",
+        records,
+        [(_SEAT, records[_SEAT])],
+        transcribe_audio=lambda url, hotwords, known_audio: (_OLD_TEXT, "hash123", _PROFILE, _OLD_SHA),
+        push=lambda *args, **kwargs: None,
+        dispatch_ingest_event=lambda event, source: None,
+        fetch_existing=_nothing_in_content,
+    )
+
+    assert ok is True
+    saved = store.load("pbc")
+    assert saved[_SEAT]["transcribed_audio_url"] == _OLD_URL
+    assert transcriber._select_pending(saved) == []
+
+    saved[_SEAT]["audio_url"] = _NEW_URL
+    assert [guid for guid, _ in transcriber._select_pending(saved)] == [_SEAT]
 
 
 def test_the_stale_profile_pass_leaves_a_reposted_enclosure_to_the_pending_run():
