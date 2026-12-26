@@ -38,13 +38,11 @@ If you change a setting, update this file in the same PR.
 | Automatically delete head branches | **On** | No stale branches. |
 | Merge queue (on `main`) | **Only if available** — see below | Serializes + rebases queued PRs against fresh `main`. Needs an org-owned public repo or Enterprise Cloud; confirm before documenting it as on. |
 
-**No merge queue available (most repos on this template).** `.github/workflows/merge-train.yml`
-is the substitute: label a ready, approved, green PR `queue:ready` and the workflow serializes it
-onto `main` by hand, one at a time, roughly what a real queue would do. It requires the `queue:ready`
-label (`settings.yml`) and `allow_auto_merge: true` (above). `queue-stall-alert.yml`
-catches the failure mode the train can't predict — a PR that stops progressing for a reason the
-train never evicts it for. Both are optional: skip them entirely if a real merge queue is available,
-or if this repo's PR volume never queues more than one PR at a time.
+**No merge queue here, and no substitute for one.** This repo is user-owned, so GitHub does not
+offer it a queue. PRs are merged one at a time by the maintainer once the required checks are
+green. A `GITHUB_TOKEN`-driven queue cannot replace that: commits it pushes start no CI run, and
+the ledger pushes to `main` carry `[skip ci]`, so they put a waiting PR behind without triggering
+any workflow that would update it.
 
 ## Branch protection — `main`
 
