@@ -67,6 +67,7 @@ def _done(guid: str, *, text: str = _TEXT, profile: dict = _PROFILE, church: str
         transcript_hash=transcribe.transcript_hash(text),
         transcribed_at="2026-09-20T12:00:00+00:00",
         profile=profile,
+        transcribed_audio_url=None,
     )
     return record
 

@@ -620,6 +620,7 @@ def transcribe_church(
                 transcript_hash=adopted_hash,
                 transcribed_at=adopted_at,
                 profile=None,
+                transcribed_audio_url=None,
                 adopted=True,
             )
             continue
@@ -697,6 +698,7 @@ def transcribe_church(
                 transcript_hash=mark.digest,
                 transcribed_at=transcribed_at,
                 profile=mark.profile,
+                transcribed_audio_url=record["audio_url"],
                 quality=counts,
                 audio_sha256=mark.audio_sha256,
                 copied_from=mark.copied_from,
