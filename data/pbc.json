@@ -34,7 +34,7 @@
     "transcript_hotword_pairs": 0,
     "audio_sha256": "8472f06ccda011f9dbd1e8bd53c3e0abca1141fd74e3a36bfe66aef9457f7a5b",
     "transcript_copied_from": null,
-    "transcribed_audio_url": null
+    "transcribed_audio_url": "https://cdn.pbc.org/Main_Service/2026/12/13/Sermon+Audio+Advent+Week+3+2026-12-13.mp3"
   },
   "https://pbc.org?enmse_mid=4711": {
     "guid": "https://pbc.org?enmse_mid=4711",
@@ -71,7 +71,7 @@
     "transcript_hotword_pairs": 0,
     "audio_sha256": "d430eb01f4a26dfdbecbe151efc851ab2139cff53f73b181a9102ed079452dff",
     "transcript_copied_from": null,
-    "transcribed_audio_url": null
+    "transcribed_audio_url": "https://cdn.pbc.org/Main_Service/2026/12/06/Sermon+Audio+2026-12-06+Advent+Week+2.mp3"
   },
   "https://pbc.org?enmse_mid=4710": {
     "guid": "https://pbc.org?enmse_mid=4710",
@@ -108,7 +108,7 @@
     "transcript_hotword_pairs": 0,
     "audio_sha256": "ee455319701fa10a9b20009fdb3b72e9b49a3b9bf57e844cdd786d62aa17f821",
     "transcript_copied_from": null,
-    "transcribed_audio_url": null
+    "transcribed_audio_url": "https://cdn.pbc.org/Main_Service/2026/11/29/Sermon+Audio+Avent+2026-11-29.mp3"
   },
   "https://pbc.org?enmse_mid=4706": {
     "guid": "https://pbc.org?enmse_mid=4706",
