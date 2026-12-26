@@ -60,7 +60,16 @@ case "$1" in
   issue)
     case "$2" in
       list) echo "${MOCK_EXISTING_NUM:-}" ;;
-      edit|create) : ;;
+      edit) : ;;
+      # As the real one does, refuse a label the repository lacks. It starts with none:
+      # nothing applies settings.yml, which declares it.
+      create)
+        grep -q '^gh label create dependency-reconciliation ' "$log" || {
+          echo "could not add label: 'dependency-reconciliation' not found" >&2
+          exit 1
+        }
+        echo "issue created" >> "$log"
+        ;;
     esac
     ;;
 esac
@@ -105,7 +114,7 @@ fi
 
 # 3. Majors open, no existing issue → unchanged: a new issue is created.
 run_scenario 2 "" "majors-no-existing"
-if grep -q '^gh issue create' "$script_dir/log-majors-no-existing"; then
+if grep -q '^issue created' "$script_dir/log-majors-no-existing"; then
   assert 'nonzero majors + no existing issue: issue created (unchanged)' 0
 else
   assert 'nonzero majors + no existing issue: issue created (unchanged)' 1

@@ -89,6 +89,12 @@ jobs:
             gh issue edit "$existing" --repo "$REPO" --body "$body"
             echo "Updated tracking issue #${existing}."
           else
+            # Nothing applies settings.yml to the live repo, so make sure the label exists.
+            gh label create "dependency-reconciliation" \
+              --repo "$REPO" \
+              --color 5319e7 \
+              --description "Monthly tracking issue aggregating held major dependency updates" \
+              --force
             gh issue create \
               --repo "$REPO" \
               --title "$title" \
