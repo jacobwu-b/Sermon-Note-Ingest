@@ -9,6 +9,7 @@ from poller.sources.base import SermonItem
 from poller.sources.pbc import (
     PbcAdapter,
     _split_title,
+    canonical_audio_url,
     episode_url_from_link,
     is_main_sunday_sermon,
     parse_sermons_page_dates,
@@ -81,6 +82,26 @@ def test_is_main_sunday_sermon_excludes_other_service_segments():
 
 def test_is_main_sunday_sermon_excludes_non_sunday_main_service():
     assert is_main_sunday_sermon("https://cdn.pbc.org/Main_Service/ep1.mp3", _MONDAY) is False
+
+
+def test_poll_reads_an_enclosure_at_the_buckets_s3_address_from_its_public_host(monkeypatch):
+    """PBC's bucket answers 403 at its S3 address; the same key is public on cdn.pbc.org."""
+    cdn = b"https://cdn.pbc.org/Main_Service/"
+    feed = _FEED_XML.replace(cdn, b"https://s3.us-west-2.amazonaws.com/cdn.pbc.org/Main_Service/")
+    assert feed != _FEED_XML
+    _serve(monkeypatch, {_FEED_URL: feed, _SERMONS_URL: _SERMONS_PAGE_HTML})
+
+    result = PbcAdapter(url=_FEED_URL).poll()
+
+    assert [item.audio_url for item in result.items] == [
+        "https://cdn.pbc.org/Main_Service/2026/09/06/No_Middle_Ground.mp3"
+    ]
+
+
+def test_an_enclosure_in_another_s3_bucket_keeps_its_address():
+    other = "https://s3.us-west-2.amazonaws.com/another-bucket/Main_Service/2026/12/13/a.mp3"
+    assert canonical_audio_url(other) == other
+    assert canonical_audio_url("") == ""
 
 
 def test_split_title_separates_trailing_series():
