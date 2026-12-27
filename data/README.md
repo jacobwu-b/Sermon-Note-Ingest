@@ -55,11 +55,11 @@ Do not edit between the markers by hand; it will be overwritten.
 | gracepres | 467 | Hark! The Herald Angels Sing | 2026-12-20 |
 | hillside | 509 | A Parting Conversation | 2026-09-13 |
 | lakepointe | 148 | What the First Christmas Actually Means For You | 2026-12-13 |
-| menlo | 165 | Emmanuel | 2026-12-20 |
+| menlo | 166 | Practice Not Performance | 2026-12-27 |
 | north_point | 120 | Reasons Not To Panic About Bible Skepticism - December 27 | 2026-12-27 |
 | pbc | 411 | The Gift of Love | 2026-12-20 |
 | reality_sf | 757 | The Grace of the Incarnation | 2026-12-20 |
 | westgate | 123 | Christmas Eve | 2026-12-24 |
 
-**Total sermons across all churches: 2792**
+**Total sermons across all churches: 2793**
 <!-- STATS:END -->
