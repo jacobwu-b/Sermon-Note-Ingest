@@ -56,10 +56,10 @@ Do not edit between the markers by hand; it will be overwritten.
 | hillside | 509 | A Parting Conversation | 2026-09-13 |
 | lakepointe | 148 | What the First Christmas Actually Means For You | 2026-12-13 |
 | menlo | 165 | Emmanuel | 2026-12-20 |
-| north_point | 119 | Defining Christmas | 2026-12-20 |
+| north_point | 120 | Reasons Not To Panic About Bible Skepticism - December 27 | 2026-12-27 |
 | pbc | 410 | Fullness of Joy | 2026-12-13 |
 | reality_sf | 757 | The Grace of the Incarnation | 2026-12-20 |
 | westgate | 123 | Christmas Eve | 2026-12-24 |
 
-**Total sermons across all churches: 2790**
+**Total sermons across all churches: 2791**
 <!-- STATS:END -->
