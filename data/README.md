@@ -52,7 +52,7 @@ Do not edit between the markers by hand; it will be overwritten.
 | Church | Sermons | Latest sermon | Latest date |
 |---|---|---|---|
 | grace_cathedral | 92 | Luke 1:26-38 | 2026-12-20 |
-| gracepres | 467 | Hark! The Herald Angels Sing | 2026-12-20 |
+| gracepres | 468 | Looking Back | 2026-12-27 |
 | hillside | 509 | A Parting Conversation | 2026-09-13 |
 | lakepointe | 148 | What the First Christmas Actually Means For You | 2026-12-13 |
 | menlo | 166 | Practice Not Performance | 2026-12-27 |
@@ -61,5 +61,5 @@ Do not edit between the markers by hand; it will be overwritten.
 | reality_sf | 757 | The Grace of the Incarnation | 2026-12-20 |
 | westgate | 123 | Christmas Eve | 2026-12-24 |
 
-**Total sermons across all churches: 2793**
+**Total sermons across all churches: 2794**
 <!-- STATS:END -->
