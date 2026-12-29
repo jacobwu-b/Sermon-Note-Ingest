@@ -58,8 +58,8 @@ Do not edit between the markers by hand; it will be overwritten.
 | menlo | 166 | Practice Not Performance | 2026-12-27 |
 | north_point | 120 | Reasons Not To Panic About Bible Skepticism - December 27 | 2026-12-27 |
 | pbc | 411 | The Gift of Love | 2026-12-20 |
-| reality_sf | 757 | The Grace of the Incarnation | 2026-12-20 |
+| reality_sf | 758 | The Second Advent | 2026-12-27 |
 | westgate | 123 | Christmas Eve | 2026-12-24 |
 
-**Total sermons across all churches: 2794**
+**Total sermons across all churches: 2795**
 <!-- STATS:END -->
